@@ -16,6 +16,14 @@ Consider applicable [Superpowers](https://github.com/obra/superpowers/tree/2ce8a
 | --- | --- |
 | `systematic-debugging` | Investigate a reproducible bug, failing test, or unexpected behavior. Trace causes, compare working cases, test one hypothesis, and verify the scoped fix. |
 | `verification-before-completion` | Identify evidence for a completion claim, run the affected checks, and inspect the result before reporting success. |
+| `test-driven-development` | Write or verify failing automated tests before implementing bug fixes or features where TDD adds regression safety. |
+| `brainstorming` | Explore design tradeoffs and resolve material ambiguity before locking down complex feature work; skip when requirements are already clear and authorized. |
+| `writing-plans`, `executing-plans` | Structure multi-step implementation plans and execute them sequentially when delegating to separate chats is unnecessary or unavailable. |
+| `requesting-code-review`, `receiving-code-review` | Dispatch structured review requests and verify external review feedback technically before applying changes. |
+| `using-git-worktrees`, `finishing-a-development-branch` | Isolate parallel branches safely and complete branch verification, cleanup, and integration steps cleanly. |
+| `writing-skills` | Author, update, or validate skill instructions cleanly. |
+
+Coordination modules (`dispatching-parallel-agents`, `subagent-driven-development`) remain subordinate to `cto-agent-team`'s own authorization, single-writer ownership, and host-adapter workflow rules.
 
 Apply current project rules and the user's authorization before upstream workflow defaults. Preserve existing acceptance and valid evidence for unchanged inputs. Do not turn these modules into blanket approval gates, mandatory worktrees, extra agent trees, repeated full-suite checks, or per-reply loading. An engineer does not acquire delegation authority from a module. Reuse the existing writer, chats, and installation owner. Host-specific hooks, tools, scripts, and plugin namespaces need separate verification before use. Do not run companion servers, telemetry, session scans, or installers merely because a reference mentions them.
 
@@ -24,6 +32,13 @@ Keep source/version, applicable guidance, compatibility differences, and review 
 A standalone core skill can supply the guidance without a host-specific plugin. Discover or install it through the available authorized skill workflow, reusing any existing installation owner. Do not make Claude Code dashboards, hooks, session-log import, telemetry, slash commands, or token reporting prerequisites. Report only capabilities actually installed and tested. Keep source/version and installation evidence private.
 
 Keep the user's short CTO summaries. Include material unchecked behavior or risks where relevant. This user preference takes precedence over routine per-message boilerplate. Do not present the upstream author's benchmark percentages as this team's measured token, time, or cost savings. No local savings claim follows merely from installation.
+
+## Domain-specific engineering companion skills
+
+Load specialized engineering skills only when the project domain matches, never for unrelated feature work or routine UI tweaks. See [recommended-skills.md](recommended-skills.md) for upstream URLs, licenses, and portable installation commands.
+
+- **`protect-offline-python-webapp`** ([StochasticResult/protect-offline-python-webapp](https://github.com/StochasticResult/protect-offline-python-webapp)): Audit, compile core Python modules into native binaries, run bundle leak gates, and verify offline Python backend + JS frontend packages (`audit`, `implement`, and `verify` modes). Keep developer source trees intact and never replace live deployments or enable enforcement without explicit user authorization.
+- **Cloudflare Workers & edge platform skills** ([cloudflare/skills](https://github.com/cloudflare/skills), Apache-2.0): Optional platform companions (`cloudflare`, `wrangler`, `workers-best-practices`, `workers-development`, `workers-profiling`, `durable-objects`, `agents-sdk`, `nextjs-on-cloudflare`, `frameworks-on-cloudflare`, `turnstile-spin`) used only on Cloudflare repositories. For core web loading performance across any stack, see `web-perf` in [ui-design.md](ui-design.md#modern-web-platform-and-performance-checks).
 
 ## Consumer-contract evidence
 

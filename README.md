@@ -195,16 +195,17 @@ Keep explicit style, constraints, and observable acceptance in handoffs. Record 
 - **Coding and review:** read and apply the actual [Ponytail core](https://github.com/DietrichGebert/ponytail), with `full` guidance by default.
   This applies to any role doing relevant work. Include it in applicable new or resumed agent handoffs.
   Reuse existing helpers and deliver the smallest complete change. Preserve required validation, security, accessibility, error handling, and data integrity.
-- **Frontend work:** consider [Anthropic Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design), [Emil](https://github.com/emilkowalski/skills), and [Unslop](https://github.com/heydamir/unslop) (by Damir Sokolovsky `@heydamir`, CC BY 4.0).
-  Select one or a combination by task rather than using a fixed single-skill priority: Frontend Design emphasizes greenfield direction, Emil governs component and interaction polish, and `unslop` audits and removes vibecoded/AI-generated tells through nine ordered redline passes.
+- **Frontend work:** consider [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) (run first for standard HTML, CSS, DOM, and client-side JS tasks), [Anthropic Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design), [Emil](https://github.com/emilkowalski/skills) (`emil-design-eng`, `apple-design`, motion audits/review, and explicit-invocation `pick-ui-library` / `prototype`), [Unslop](https://github.com/heydamir/unslop) (by Damir Sokolovsky `@heydamir`, CC BY 4.0), [Motion Prompt](https://github.com/showheyohtaki/motion-prompt) ([motion-selection.md](skills/cto-agent-team/references/motion-selection.md)), and `web-perf` from [Cloudflare Skills](https://github.com/cloudflare/skills).
+  Select one or a combination by task rather than using a fixed single-skill priority: Modern Web Guidance checks current web-platform primitives before custom workarounds, Frontend Design emphasizes greenfield direction, Emil governs component ergonomics and physical/interruptible motion, `unslop` audits and removes vibecoded/AI-generated tells through nine ordered redline passes, and `web-perf` audits loading speed and Core Web Vitals.
   User requirements, multi-language layout geometry, and the existing design system govern. Read the selected content and relevant references, and record the choice privately.
 - **Google Antigravity and multi-agent guardrails:** follow [antigravity-workflow.md](skills/cto-agent-team/references/antigravity-workflow.md) for `invoke_subagent` / `schedule` mapping, `BROWSER_HOST_FACTS` UI verification, concise milestone reporting, fast stop-loss, subagent model floors, `scripts/agent_guard.py` advisory resource leases and process/SSH watchdogs, multi-CTO peer queues, and production freeze windows.
 - **Claude Code:** follow [claude-code-workflow.md](skills/cto-agent-team/references/claude-code-workflow.md) for the collapsed role tree, no-history subagent handoffs, worktree isolation, background dispatch, acceptance of subagent reports, model and effort boundaries, compaction checkpoints, and the optional role agents in `assets/claude-agents`.
 - **Cluster CTO across hosts:** when several hosts work on the same product, follow [cluster-cto.md](skills/cto-agent-team/references/cluster-cto.md). One host is the cluster CTO; the others are members that read a shared private board through [cluster.py](skills/cto-agent-team/scripts/cluster.py). The board carries tasks, status, capacity, and messages. Members change the product only with a task, and the CTO routes each task by remaining usage, model tier, and effort.
-- **Task workflows:** use applicable [Superpowers](https://github.com/obra/superpowers) modules, such as `systematic-debugging` and `verification-before-completion`.
+- **Task workflows:** use applicable [Superpowers](https://github.com/obra/superpowers) modules, such as `systematic-debugging`, `verification-before-completion`, `test-driven-development`, `brainstorming`, `writing-plans`, `executing-plans`, `requesting-code-review`, `receiving-code-review`, `using-git-worktrees`, and `finishing-a-development-branch`.
   Read the actual module and relevant references. Verify its availability and compatibility in your environment.
   Existing authorization, project rules, model routes, and single-writer ownership govern its use.
   Do not import blanket approval gates, mandatory worktrees, extra agent trees, repeated full-suite checks, or per-reply skill loading.
+- **Specialized companion skills & catalog:** use [protect-offline-python-webapp](https://github.com/StochasticResult/protect-offline-python-webapp) when auditing, compiling, leak-checking, or verifying offline Python backend + JS frontend packages, and load optional [Cloudflare Skills](https://github.com/cloudflare/skills) (`cloudflare`, `wrangler`, `workers-best-practices`, `durable-objects`, etc.) only on Cloudflare projects. See [recommended-skills.md](skills/cto-agent-team/references/recommended-skills.md) for the complete routing matrix, licenses, and portable installation commands.
 
 Read a skill once per relevant context. Reuse valid reading evidence unless the source changes or another read is needed.
 Mechanical monitoring does not require loading every skill on each tick.
@@ -342,8 +343,10 @@ The standard and its dictionary are not bundled. See [handoffs.md](skills/cto-ag
 | [research.md](skills/cto-agent-team/references/research.md) | Optional research and adoption |
 | [model_route.py](skills/cto-agent-team/scripts/model_route.py) | Local configurable selector, quality escalation, and exact retry payload |
 | [agent_guard.py](skills/cto-agent-team/scripts/agent_guard.py) | Private advisory resource leases and bounded process/SSH watchdog |
-| [coding.md](skills/cto-agent-team/references/coding.md) | Ponytail and workflow boundaries |
-| [ui-design.md](skills/cto-agent-team/references/ui-design.md) | UI skill selection and evidence |
+| [coding.md](skills/cto-agent-team/references/coding.md) | Ponytail, Superpowers, and domain skill boundaries |
+| [ui-design.md](skills/cto-agent-team/references/ui-design.md) | UI, modern-web, motion, and web-perf skill selection and evidence |
+| [motion-selection.md](skills/cto-agent-team/references/motion-selection.md) | Named motion references and timing/accessibility checks |
+| [recommended-skills.md](skills/cto-agent-team/references/recommended-skills.md) | Companion skill catalog, routing matrix, licenses, and install commands |
 | [recovery.md](skills/cto-agent-team/references/recovery.md) | Capacity failures, retries, and deduplication |
 | [state.md](skills/cto-agent-team/references/state.md) | Private records and helper commands |
 | [roster.json](skills/cto-agent-team/assets/roster.json) | Five teams, fifty engineer roles, and registration defaults |
@@ -384,7 +387,7 @@ Real-world feedback, host compatibility findings, and external project reports a
 
 ## License
 
-Licensed under the [MIT License](LICENSE). Third-party external skills and specifications linked in documentation (such as `Ponytail`, `Superpowers`, `Anthropic Frontend Design`, `emil-design-eng`, `unslop`, and `ASD-STE100`) keep their respective upstream licenses and are not redistributed inside this repository.
+Licensed under the [MIT License](LICENSE). Third-party external skills and specifications linked in documentation (such as `Ponytail`, `Superpowers`, `Modern Web Guidance`, `Anthropic Frontend Design`, `emilkowalski/skills`, `Unslop`, `Motion Prompt`, `Cloudflare Skills` / `web-perf`, `protect-offline-python-webapp`, and `ASD-STE100`) keep their respective upstream licenses and are not redistributed inside this repository.
 
 This repository uses an English root README and explicit language links.
 See GitHub's [README documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)

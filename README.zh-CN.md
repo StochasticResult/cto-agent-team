@@ -164,9 +164,9 @@ Ponytail 控制实现复杂度，UI 指导按任务选择。独立核心技能�
 
 在相关规划、实现或审阅前，主动从可用目录查找适用技能，优先匹配用户和项目的明确方向，再考虑通用偏好。读取选定内容及必要引用，复用同上下文有效证据。交接保留明确风格、约束和可观察的验收条件，工程师简要记录真正改变产物的选择。
 
-适用前端任务综合考虑 Anthropic Frontend Design、`emil-design-eng` 与 [Unslop](https://github.com/heydamir/unslop)（作者 Damir Sokolovsky `@heydamir`，CC BY 4.0），按任务选择其一或组合，不再固定单一技能优先：新建视觉方向侧重 Frontend Design，组件细节与交互反馈侧重 Emil，消除 AI 生成痕迹与九步红线精修（间距、色彩、图标、文案、排版、布局、细节、视觉、动效）侧重 `unslop`。通过当前技能目录查找并读取选定技能的实际内容及相关参考，交接时说明选择理由、产品方向并要求应用到具体界面，把设计选择和验证局限写入私有任务证据，不能只列技能名称。
+适用前端任务综合考虑 [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance)（HTML、CSS 与前端 JS 任务优先检索现代 Web 能力与合规写法）、Anthropic Frontend Design、[emilkowalski/skills](https://github.com/emilkowalski/skills) 全套（`emil-design-eng`、`apple-design`、动效词汇/审计/审查以及显式触发的 `pick-ui-library` / `prototype`）、[Unslop](https://github.com/heydamir/unslop)（作者 Damir Sokolovsky `@heydamir`，CC BY 4.0）、[Motion Prompt](https://github.com/showheyohtaki/motion-prompt)（[motion-selection.md](skills/cto-agent-team/references/motion-selection.md)）与 [Cloudflare Skills](https://github.com/cloudflare/skills) 中的 `web-perf`（Core Web Vitals / Lighthouse 性能诊断），按任务选择其一或组合：新建视觉方向侧重 Frontend Design，组件细节与交互反馈侧重 Emil / `apple-design`，消除 AI 生成痕迹与九步红线精修侧重 `unslop`。通过当前技能目录查找并读取选定技能的实际内容及相关参考，交接时说明选择理由、产品方向并要求应用到具体界面，把设计选择和验证局限写入私有任务证据，不能只列技能名称。
 
-保留产品要求、现有设计系统、多语言零跳动/防碰撞布局几何、可用性、可访问性和任务速度；动画须有实际用途。其他上游技能仍按各自适用条件与显式调用规则使用。选择规则适用于未完成的 UI 工作，不因此重启已验收工作或重复发布检查；纯后端、不可见构建配置等无关工作不强制加载完整设计技能。安装与依赖发现方法见[UI 指南](skills/cto-agent-team/references/ui-design.md)，本仓库不复制第三方技能全文或本机安装路径。
+保留产品要求、现有设计系统、多语言零跳动/防碰撞布局几何、可用性、可访问性和任务速度；动画须有实际用途。其他上游技能仍按各自适用条件与显式调用规则（如 `disable-model-invocation: true` 或只读审计限制）使用。完整伴随技能清单、来源协议与便携安装方式见 [recommended-skills.md](skills/cto-agent-team/references/recommended-skills.md)。选择规则适用于未完成的 UI 工作，不因此重启已验收工作或重复发布检查；纯后端、不可见构建配置等无关工作不强制加载完整设计技能。安装与依赖发现方法见[UI 指南](skills/cto-agent-team/references/ui-design.md)，本仓库不复制第三方技能全文或本机安装路径。
 
 在 Google Antigravity 宿主或双 CTO 协同场景下，遵循 [antigravity-workflow.md](skills/cto-agent-team/references/antigravity-workflow.md)：映射 `invoke_subagent` / `schedule` 与 `BROWSER_HOST_FACTS` 浏览器验收凭据，保持关键节点简短播报与快速止损，执行子代理高阶模型底线，使用标准库 [agent_guard.py](skills/cto-agent-team/scripts/agent_guard.py) 管理私有文件租约锁（`acquire`/`release`）与进程树/SSH 超时看门狗，并遵守多 CTO 队列协同及生产发布冻结窗口。
 
@@ -182,9 +182,9 @@ Ponytail 控制实现复杂度，UI 指导按任务选择。独立核心技能�
 
 ## 按需工作流技能
 
-按真实任务考虑 [Superpowers](https://github.com/obra/superpowers) 的适用模块，例如用 `systematic-debugging` 定位故障，用 `verification-before-completion` 核对完成证据。先读取实际模块及相关引用，核实当前环境可用性。安装本仓库不会自动安装该套件或任何宿主插件。
+按真实任务考虑 [Superpowers](https://github.com/obra/superpowers) 的适用模块（如 `systematic-debugging`、`verification-before-completion`、`test-driven-development`、`brainstorming`、`writing-plans`、`executing-plans`、`requesting-code-review`、`receiving-code-review`、`using-git-worktrees`、`finishing-a-development-branch`），在离线 Python 后端 + JS 前端防逆向/打包场景使用 [protect-offline-python-webapp](https://github.com/StochasticResult/protect-offline-python-webapp)，仅在 Cloudflare 项目按需加载 [Cloudflare Skills](https://github.com/cloudflare/skills)（`cloudflare`、`wrangler`、`workers-best-practices`、`durable-objects` 等）。先读取实际模块及相关引用，核实当前环境可用性。安装本仓库不会自动安装上述第三方套件或任何宿主插件。
 
-已有授权、目标项目规则、单写入负责人和模型路由优先。不机械加入审批门槛、每任务新工作树、额外 agent 树、全套测试重复或每次回复与心跳加载。脚本、hook、会话扫描或视觉服务器等能力另行核实，不能仅因参考文件提到就启动。详见[编码指南](skills/cto-agent-team/references/coding.md)。
+已有授权、目标项目规则、单写入负责人和模型路由优先。不机械加入审批门槛、每任务新工作树、额外 agent 树、全套测试重复或每次回复与心跳加载。脚本、hook、会话扫描或视觉服务器等能力另行核实，不能仅因参考文件提到就启动。详见[编码指南](skills/cto-agent-team/references/coding.md)与[推荐伴随技能](skills/cto-agent-team/references/recommended-skills.md)。
 
 ## 浏览器工具策略
 
@@ -267,8 +267,10 @@ python "$skillTarget/scripts/team_state.py" validate --state-dir "$teamStateDir"
 - [SKILL.md](skills/cto-agent-team/SKILL.md)：发现条件、模式选择和执行入口。
 - [workflow.md](skills/cto-agent-team/references/workflow.md)：派单、工具使用、回报与验收。
 - [handoffs.md](skills/cto-agent-team/references/handoffs.md)：ASD-STE100 交接、术语核对、例句与检查局限。
-- [ui-design.md](skills/cto-agent-team/references/ui-design.md)：UI 技能选择、可移植依赖发现和具体设计证据。
-- [coding.md](skills/cto-agent-team/references/coding.md)：Ponytail 核心指导、完整实现及平台能力边界。
+- [ui-design.md](skills/cto-agent-team/references/ui-design.md)：UI、Modern Web、动效与 `web-perf` 技能选择和具体设计证据。
+- [motion-selection.md](skills/cto-agent-team/references/motion-selection.md)：命名动效参考、时序规格与无障碍边界。
+- [recommended-skills.md](skills/cto-agent-team/references/recommended-skills.md)：推荐伴随技能总表、场景路由、上游许可与便携安装命令。
+- [coding.md](skills/cto-agent-team/references/coding.md)：Ponytail、Superpowers 与专项工程伴随技能边界。
 - [host-adapters.md](skills/cto-agent-team/references/host-adapters.md)：宿主安装/能力矩阵、原生参数及证据等级。
 - [antigravity-workflow.md](skills/cto-agent-team/references/antigravity-workflow.md)：Google Antigravity 双端共享、子代理映射、反馈节奏、租约锁、多 CTO 队列与发布冻结窗口。
 - [claude-code-workflow.md](skills/cto-agent-team/references/claude-code-workflow.md)：Claude Code 安装、角色拓扑、子代理映射、验收、模型边界与压缩检查点。
@@ -316,6 +318,6 @@ python "$skillTarget/scripts/team_state.py" validate --state-dir "$teamStateDir"
 
 ## 开源许可
 
-本仓库代码与文档遵循 [MIT License](LICENSE) 开源。文档中所引用的外部上游项目（如 `Ponytail`、`Superpowers`、`Anthropic Frontend Design`、`emil-design-eng`、`unslop` 及 `ASD-STE100` 标准）各自保留其原始许可，不随本仓库捆绑分发。
+本仓库代码与文档遵循 [MIT License](LICENSE) 开源。文档中所引用的外部上游项目（如 `Ponytail`、`Superpowers`、`Modern Web Guidance`、`Anthropic Frontend Design`、`emilkowalski/skills`、`Unslop`、`Motion Prompt`、`Cloudflare Skills` / `web-perf`、`protect-offline-python-webapp` 及 `ASD-STE100` 标准）各自保留其原始许可，不随本仓库捆绑分发。
 
 官方参考：[Build skills](https://learn.chatgpt.com/docs/build-skills)、[Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)。

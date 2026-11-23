@@ -334,8 +334,15 @@ def cmd_wait(a: argparse.Namespace) -> None:
     Work the agent already holds (YOURS) and stale reminders do not end the wait.
     """
     deadline = time.monotonic() + a.timeout
+
+    def current() -> list[str]:
+        return [i for i in poll_items(a.agent) if not i.startswith(('YOURS', 'STALE'))]
+
+    # With --new-only, items that already exist when the wait starts do not end it
+    # (use it after a poll, when something stays open that you cannot act on yet).
+    baseline = set(current()) if a.new_only else set()
     while True:
-        items = [i for i in poll_items(a.agent) if not i.startswith(('YOURS', 'STALE'))]
+        items = [i for i in current() if i not in baseline]
         if items:
             print('\n'.join(items))
             return
@@ -380,6 +387,7 @@ def build_parser() -> argparse.ArgumentParser:
     w = sub.add_parser('wait', help='block until something needs me (checks every --interval seconds, no model use)')
     w.add_argument('--interval', type=float, default=10.0)
     w.add_argument('--timeout', type=float, default=3600.0, help='seconds; prints NOTHING when it expires')
+    w.add_argument('--new-only', action='store_true', help='ignore items that already exist when the wait starts')
     w.set_defaults(fn=cmd_wait)
     sub.add_parser('board', help='everyone: capacity, current work, open tasks').set_defaults(fn=cmd_board)
     r = sub.add_parser('route', help='show who would get a task')

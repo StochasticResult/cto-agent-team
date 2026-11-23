@@ -12,7 +12,7 @@ Start with explicit user or project design direction and find matching skills in
 
 These are content and task-fit choices, not measured performance rankings. All three skills cover craft and usability from complementary angles. Read the selected content instead of treating this table as an exclusive capability boundary. For new visual work, use real content and a brief plan that fits the user's requirements. Aesthetic examples are not universal bans on cards, labels, numbers, or arrows. When delegating `unslop` inside an autonomous PM or engineer handoff, supply or confirm the five-line product direction and brand constraints in the handoff so execution does not stall unnecessarily; gate paid external image generation and `ffmpeg` story-video rendering on explicit user permission. Missing information that changes the result can require clarification. Existing clear requirements and authorization do not need a new approval gate.
 
-Sources: [Anthropic Frontend Design](https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design) (Apache-2.0), [Emil](https://github.com/emilkowalski/skills), and [Unslop](https://github.com/heydamir/unslop/tree/97daa3eb365670ea3f87ed85356cbfcee18105a5/skills/unslop) by Damir Sokolovsky (`@heydamir`, CC BY 4.0 — retain upstream credit in copies, adaptations, and rendered story videos). Keep installed source versions and any local differences in private evidence. This repository does not bundle third-party skills or establish their installation in another environment.
+Sources: [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) (Apache-2.0), [Anthropic Frontend Design](https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design) (Apache-2.0), [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT), [Unslop](https://github.com/heydamir/unslop/tree/97daa3eb365670ea3f87ed85356cbfcee18105a5/skills/unslop) by Damir Sokolovsky (`@heydamir`, CC BY 4.0 — retain upstream credit in copies, adaptations, and rendered story videos), and `web-perf` from [cloudflare/skills](https://github.com/cloudflare/skills) (Apache-2.0). Keep installed source versions and any local differences in private evidence. This repository does not bundle third-party skills or establish their installation in another environment; see [recommended-skills.md](recommended-skills.md) for the companion catalog and portable install commands.
 
 Find each selected skill in the current environment's skill catalog. Read its actual `SKILL.md` and only the references relevant to the task. Resolve references through that skill's own provider or directory. Do not assume a machine-specific path or embed third-party skill text here. If a dependency is absent, reuse its installation owner or the available authorized skill-installer workflow. State an access or installation failure and its effect accurately. Do not claim a skill was read when it was unavailable.
 
@@ -58,3 +58,22 @@ Native screen control is not a prerequisite for actual UI evidence. Keep shared-
 ## Named motion references
 
 When a task benefits from a named effect or a user-selected motion example, read [named motion references](motion-selection.md). This optional source does not change skill selection, product direction or action permissions.
+
+## Modern web platform and performance checks
+
+- **`modern-web-guidance`**: Execute **first** for standard HTML, CSS, DOM, and client-side JS tasks before writing custom workarounds (`npx -y modern-web-guidance@latest search "<2-5 word query>"` and `retrieve`; requires Node.js >= 22). Use it for modals/dialogs/popovers, responsive tables, dark mode, anchor positioning, container queries, view transitions, scroll-driven animations, forms/validation/autofill, accessibility, custom selects, Core Web Vitals, sanitization, and dates/timezones. Skip it for backend code (SQL/ORMs/API routes), infra/scripts, or trivial tooling.
+- **`web-perf` (`cloudflare/skills`)**: Load when diagnosing or optimizing website loading speed, resource waterfalls, Core Web Vitals (LCP, INP, CLS), or Lighthouse performance scores.
+
+## Extended Emil motion and UI companion skills
+
+Beyond `emil-design-eng`, consider only the specific companion skill from [emilkowalski/skills](https://github.com/emilkowalski/skills) that matches the request; keep restraint and explicit-invocation rules intact:
+
+| Skill | Use & invocation boundary |
+| --- | --- |
+| `apple-design` | Gesture-driven UI, velocity-preserving springs, rubber-banding sheets, translucent depth, optical typography, and reduced-motion discipline. |
+| `animation-vocabulary` | Reverse-lookup glossary turning vague motion descriptions into exact web-animation names (for naming, not building). |
+| `find-animation-opportunities` | Read-only restraint-first audit proposing high-leverage motion and rejecting unnecessary animation. |
+| `improve-animations` | Read-only codebase motion survey producing a prioritized roadmap for implementation tasks. |
+| `review-animations` | Specialized motion code review against craft rules (`disable-model-invocation: true`; use only when explicitly invoked). |
+| `pick-ui-library` | Opinionated frontend library selector (`disable-model-invocation: true`; use only when explicitly invoked). |
+| `prototype` | Generates genuinely divergent UI variants behind a visual picker (`disable-model-invocation: true`; use only when explicitly invoked). |

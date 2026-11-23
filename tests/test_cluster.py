@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -70,6 +71,36 @@ class ClusterTests(unittest.TestCase):
         self.run_cli('codex', 'task', 'claim', out.split()[0])
         # Work the agent already holds does not end the wait.
         self.assertEqual(self.run_cli('codex', 'wait', '--interval', '1', '--timeout', '1').strip(), 'NOTHING')
+
+    def test_wait_new_only_ignores_existing_items(self) -> None:
+        t1_out = self.run_cli('claude', 'task', 'new', '--title', 't1', '--goal', 'g', '--assign', 'codex')
+        t1_id = t1_out.split()[0]
+        # Existing TODO should be ignored under --new-only until a newer item arrives.
+        self.assertEqual(
+            self.run_cli('codex', 'wait', '--interval', '0.1', '--timeout', '0.4', '--new-only').strip(),
+            'NOTHING',
+        )
+        proc = subprocess.Popen(
+            [sys.executable, '-B', str(SCRIPT), '--agent', 'codex', 'wait',
+             '--interval', '0.1', '--timeout', '10', '--new-only'],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding='utf-8',
+            env=self.env,
+        )
+        try:
+            time.sleep(0.25)
+            t2_out = self.run_cli('claude', 'task', 'new', '--title', 't2', '--goal', 'g', '--assign', 'codex')
+            t2_id = t2_out.split()[0]
+            stdout, stderr = proc.communicate(timeout=10)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.communicate()
+        self.assertEqual(proc.returncode, 0, stdout + stderr)
+        self.assertIn(t2_id, stdout)
+        self.assertNotIn(t1_id, stdout)
 
     def test_member_proposal_messages_and_overlap(self) -> None:
         out = self.run_cli('codex', 'task', 'new', '--title', 'idea', '--goal', 'g', '--paths', 'a.py')
