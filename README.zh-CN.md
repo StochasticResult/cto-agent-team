@@ -17,7 +17,7 @@
 
 独立技能 `cto-agent-team-office` 面向边办公边开发的 Windows 笔记本。参考机型是 MSI Prestige 13，Core Ultra 7 155H、32 GB 内存、1 TB SSD。日常任务由一个对话依次拆解、实现和验收。构建、测试和浏览器检查排队执行。需要独立复核或专用工具时，最多同时委派一个临时子代理。大型任务可能需要更长时间。实际 CPU 和内存占用还取决于项目与宿主。[硬件规格](https://www.bestbuy.com/product/msi-prestige-13-oled-laptop-intel-evo-edition-intel-core-ultra-7-intel-arc-graphics-with-32gb-memory-1tb-ssd-stellar-gray/J3P7TXY5QJ/sku/13106782) · [办公本技能](skills/cto-agent-team-office/SKILL.md)
 
-**在 MSI 上安装一次，供所有项目使用。** 将 `cto-agent-team-office-msi.zip` 保存到“下载”，在 PowerShell 运行以下命令。
+**在 MSI 上安装一次，供所有项目使用。** 将[办公本安装包](downloads/cto-agent-team-office-msi.zip)保存到“下载”，在 PowerShell 运行以下命令。
 
 ```powershell
 Expand-Archive -LiteralPath "$HOME\Downloads\cto-agent-team-office-msi.zip" -DestinationPath "$HOME\.gemini\config\skills"

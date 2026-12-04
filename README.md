@@ -18,7 +18,7 @@ Use it across projects with private task records, explicit permissions, advisory
 
 ## Antigravity office laptop edition
 
-The standalone `cto-agent-team-office` skill runs routine planning, implementation, and acceptance in one conversation. It queues heavy local jobs and uses at most one temporary subagent for an independent review or a tool the main session lacks. To install it on Windows, extract the skill folder into `%USERPROFILE%\.gemini\config\skills\` and invoke `/cto-agent-team-office` in a new App or CLI conversation. [Windows setup and package build](README.zh-CN.md#antigravity-办公本版) · [Office skill](skills/cto-agent-team-office/SKILL.md)
+The standalone `cto-agent-team-office` skill runs routine planning, implementation, and acceptance in one conversation. It queues heavy local jobs and uses at most one temporary subagent for an independent review or a tool the main session lacks. To install it on Windows, extract the skill folder into `%USERPROFILE%\.gemini\config\skills\` and invoke `/cto-agent-team-office` in a new App or CLI conversation. [Download the office ZIP](downloads/cto-agent-team-office-msi.zip) · [Windows setup and package build](README.zh-CN.md#antigravity-办公本版) · [Office skill](skills/cto-agent-team-office/SKILL.md)
 
 ## Organization
 
