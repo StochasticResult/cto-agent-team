@@ -19,6 +19,7 @@ import zipfile
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIR = REPO_ROOT / 'skills' / 'cto-agent-team'
+OFFICE_SKILL_DIR = REPO_ROOT / 'skills' / 'cto-agent-team-office'
 ALLOWED_FRONTMATTER_KEYS = {'name', 'description', 'license', 'allowed-tools', 'metadata'}
 PRIVATE_STATE_FILENAMES = {'org.json', 'registry.json', 'lease.json'}
 MARKDOWN_LINK_RE = re.compile(r'!?\[[^\]]*\]\(([^)]+)\)')
@@ -55,8 +56,8 @@ def parse_simple_frontmatter(text: str) -> tuple[dict[str, str], str]:
     return parsed, body
 
 
-def validate_skill_metadata() -> None:
-    skill_md = SKILL_DIR / 'SKILL.md'
+def validate_skill_metadata(skill_dir: Path = SKILL_DIR) -> None:
+    skill_md = skill_dir / 'SKILL.md'
     if not skill_md.is_file():
         fail(f'Missing {skill_md}')
     frontmatter, body = parse_simple_frontmatter(skill_md.read_text(encoding='utf-8'))
@@ -64,8 +65,8 @@ def validate_skill_metadata() -> None:
     if unexpected:
         fail(f'Unexpected keys in SKILL.md frontmatter: {sorted(unexpected)}')
     name = frontmatter.get('name', '').strip()
-    if name != 'cto-agent-team':
-        fail(f'Expected skill name cto-agent-team, got {name!r}')
+    if name != skill_dir.name:
+        fail(f'Expected skill name {skill_dir.name}, got {name!r}')
     description = frontmatter.get('description', '').strip()
     if not description or description.startswith('[TODO:'):
         fail('SKILL.md description is missing or contains TODO')
@@ -78,7 +79,9 @@ def validate_skill_metadata() -> None:
     if re.search(r'(?m)^[ ]{0,3}\[TODO:[^\n]*\][ \t]*$', body):
         fail('SKILL.md body contains unfinished TODO placeholder')
 
-    openai_yaml = SKILL_DIR / 'agents' / 'openai.yaml'
+    if name == OFFICE_SKILL_DIR.name:
+        return
+    openai_yaml = skill_dir / 'agents' / 'openai.yaml'
     if not openai_yaml.is_file():
         fail(f'Missing {openai_yaml}')
     yaml_text = openai_yaml.read_text(encoding='utf-8')
@@ -247,30 +250,43 @@ def iter_package_files() -> list[Path]:
     return files
 
 
-def build_dist_archive(out_dir: Path, version_tag: str) -> tuple[Path, Path]:
+def build_dist_archive(out_dir: Path, version_tag: str, *, office: bool = False) -> tuple[Path, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
-    archive_name = f'cto-agent-team-{version_tag}.zip'
+    if office:
+        skill = OFFICE_SKILL_DIR
+        members = [('LICENSE', REPO_ROOT / 'LICENSE'), ('SKILL.md', skill / 'SKILL.md')]
+    else:
+        skill = SKILL_DIR
+        members = [(p.relative_to(skill).as_posix(), p) for p in iter_package_files()]
+    archive_name = f'{skill.name}-{version_tag}.zip'
     archive_path = out_dir / archive_name
     with zipfile.ZipFile(archive_path, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
-        for file_path in iter_package_files():
-            arcname = f'cto-agent-team/{file_path.relative_to(SKILL_DIR).as_posix()}'
-            info = zipfile.ZipInfo(arcname, date_time=(2026, 1, 1, 0, 0, 0))
+        for member_name, file_path in members:
+            info = zipfile.ZipInfo(f'{skill.name}/{member_name}', date_time=(2026, 1, 1, 0, 0, 0))
+            if office:
+                info.create_system = 3  # Keep the Unix permission field identical on Windows.
             info.external_attr = 0o644 << 16
             zf.writestr(info, file_path.read_bytes())
     digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
-    checksum_path = out_dir / 'SHA256SUMS.txt'
+    checksum_path = out_dir / (f'{archive_name}.sha256' if office else 'SHA256SUMS.txt')
     checksum_path.write_text(f'{digest}  {archive_name}\n', encoding='utf-8')
     return archive_path, checksum_path
 
 
-def verify_standalone_package(out_dir: Path | None = None, version_tag: str = 'dev') -> None:
+def verify_standalone_package(out_dir: Path | None = None, version_tag: str = 'dev', *, office: bool = False) -> None:
     with tempfile.TemporaryDirectory(prefix='cto-pkg-verify-') as tmp_name:
         tmp = Path(tmp_name)
         pkg_out = out_dir if out_dir is not None else (tmp / 'dist')
-        archive_path, _checksum_path = build_dist_archive(pkg_out, version_tag)
+        archive_path, _checksum_path = build_dist_archive(pkg_out, version_tag, office=office)
         extract_dir = tmp / 'installed'
         with zipfile.ZipFile(archive_path, 'r') as zf:
             zf.extractall(extract_dir)
+        if office:
+            installed_skill = extract_dir / OFFICE_SKILL_DIR.name
+            validate_skill_metadata(installed_skill)
+            if (installed_skill / 'LICENSE').read_bytes() != (REPO_ROOT / 'LICENSE').read_bytes():
+                fail('Office package license differs from repository LICENSE')
+            return
         installed_skill = extract_dir / 'cto-agent-team'
         private_state = tmp / 'private-state'
         lock_dir = private_state / 'locks'
@@ -313,12 +329,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify-package', action='store_true',
                         help='Build and test an extracted standalone cto-agent-team skill archive')
-    parser.add_argument('--build-dist', default='', help='Write release zip and SHA256SUMS.txt to directory')
+    parser.add_argument('--build-dist', default='', help='Write the skill ZIP and its SHA-256 checksum to directory')
+    parser.add_argument('--office', action='store_true', help='Select the standalone Antigravity office laptop skill')
     parser.add_argument('--version', default='dev', help='Version tag used for dist archive naming')
     parser.add_argument('--check-changelog', default='', help='Verify CHANGELOG.md contains section for version')
     args = parser.parse_args(argv)
 
-    validate_skill_metadata()
+    validate_skill_metadata(OFFICE_SKILL_DIR if args.office else SKILL_DIR)
     validate_claude_agents()
     validate_assets_and_json()
     validate_python_compile()
@@ -329,9 +346,9 @@ def main(argv: list[str] | None = None) -> int:
         validate_changelog_version(args.check_changelog)
     if args.verify_package:
         out = Path(args.build_dist).resolve() if args.build_dist else None
-        verify_standalone_package(out_dir=out, version_tag=args.version)
+        verify_standalone_package(out_dir=out, version_tag=args.version, office=args.office)
     elif args.build_dist:
-        build_dist_archive(Path(args.build_dist).resolve(), args.version)
+        build_dist_archive(Path(args.build_dist).resolve(), args.version, office=args.office)
 
     print('Repository validation passed.')
     return 0

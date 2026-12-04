@@ -13,6 +13,24 @@
 
 [安装](#安装) · [可复现端到端演示](#可复现端到端演示) · [使用](#使用) · [宿主兼容性与能力限制](#宿主兼容性与能力限制) · [采用场景与维护证据](#采用场景与维护证据) · [开源许可](#开源许可)
 
+## Antigravity 办公本版
+
+独立技能 `cto-agent-team-office` 面向边办公边开发的 Windows 笔记本。参考机型是 MSI Prestige 13，Core Ultra 7 155H、32 GB 内存、1 TB SSD。日常任务由一个对话依次拆解、实现和验收。构建、测试和浏览器检查排队执行。需要独立复核或专用工具时，最多同时委派一个临时子代理。大型任务可能需要更长时间。实际 CPU 和内存占用还取决于项目与宿主。[硬件规格](https://www.bestbuy.com/product/msi-prestige-13-oled-laptop-intel-evo-edition-intel-core-ultra-7-intel-arc-graphics-with-32gb-memory-1tb-ssd-stellar-gray/J3P7TXY5QJ/sku/13106782) · [办公本技能](skills/cto-agent-team-office/SKILL.md)
+
+**在 MSI 上安装一次，供所有项目使用。** 将 `cto-agent-team-office-msi.zip` 保存到“下载”，在 PowerShell 运行以下命令。
+
+```powershell
+Expand-Archive -LiteralPath "$HOME\Downloads\cto-agent-team-office-msi.zip" -DestinationPath "$HOME\.gemini\config\skills"
+```
+
+也可以用资源管理器解压，把内含 `SKILL.md` 的 `cto-agent-team-office` 文件夹直接放到 `%USERPROFILE%\.gemini\config\skills\`。只想在一个项目启用时，放到项目的 `.agents\skills\`。完整版可以并存。移除办公版只需移走新建的 `cto-agent-team-office` 文件夹。[Antigravity 技能安装位置](https://antigravity.google/docs/skills)
+
+**首次使用。** 在自己的业务项目打开新对话，在 App 或 CLI 输入 `/cto-agent-team-office 找出这个项目的测试入口，运行一项最小检查`。独立 IDE 可先在侧栏的 Customizations 确认技能名，再在消息中点名使用。对这项检查，预期只有当前对话工作。切换前若旧团队仍在运行，可等其完成，或在确认任务可以中止后手动停止。新对话会与旧任务并存。
+
+从源码重建同一个包，可在仓库根目录运行 `python scripts/validate_repo.py --office --verify-package --build-dist dist --version msi`。使用 ZIP 的电脑只需 Antigravity 自身。
+
+## 完整版团队编制
+
 ```mermaid
 flowchart TD
     CTO["CTO · 统筹与最终交付"]
